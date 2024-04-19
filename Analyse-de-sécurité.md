@@ -1,5 +1,7 @@
 # Pseudo
-Creativezigzz - Lucas Silva
+Creativezigzz - Lucas Silva  
+DelimeThibault - Thibault Delime
+
 # Schéma réseau
 ![Schéma réseau admin 2](https://github.com/creativezigzz/TP_ADMIN_24/assets/64020049/63a23a77-be9f-4f29-8419-ed23ba7f2306)
 Voici un texte explicatif décrivant les connexions permises et bloquées par le pare-feu dans votre infrastructure :
