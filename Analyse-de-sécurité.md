@@ -22,4 +22,82 @@ En revanche, certaines connexions sont bloquées par le pare-feu pour renforcer 
 En résumé, le pare-feu joue un rôle crucial dans la sécurisation de notre infrastructure en contrôlant attentivement les connexions réseau et en limitant l'accès aux ressources sensibles, contribuant ainsi à maintenir un environnement informatique sûr et fiable pour nos utilisateurs et nos services.
 # Sécurité
 
+## 1. VPS
+
+### 1.1 Identifier les biens à protéger
+* VPS de Lucas
+  * IP : 54.37.14.39
+
+* VPS de Thibault
+  * IP : 54.37.14.30
+
+### 1.2 Lister les vulnérabilités et menaces pesant sur ces biens
+
+Voici la menaces principale : 
+* Attaque par force brut sur la connexion SSH
+
+### 1.3 Evaluer les risques
+
+| # | Menace | Probabilité | Impact | Estimation du risque | Contre-Mesure |
+| - | ------ | ----------- | ------ | -------------------- | ------------- |
+| 1 | Attaque par force brut sur SSH | Moyen | Fort | Elevé | Renforcer la sécurisation de la connexion SSH |
+
+### 1.4 Choisir et mettre en oeuvre des contre-mesures pour contrer les risques
+* Changer les ports de connexion SSH
+* Désactiver la connexion en mode root
+* Se connecter avec un utilisateur avec le moins de droit possible
+
+## 2. Service DNS
+
+### 2.1 Identifier les biens à protéger
+* Le serveur DNS. Qui est publié sur le port 53 
+
+### 2.2 Lister les vulnérabilités et menaces pensant sur ces biens
+* Attaque DDos (Innondation de données)
+* DNS Spoofing (Interpection des données)
+
+### 2.3 Evaluer les risques
+| # | Menace | Probabilité | Impact | Estimation du risque | Contre-Mesure |
+| - | ------ | ----------- | ------ | -------------------- | ------------- |
+| 1 | Attaque DDos | Moyenne | Fort | Moyen | Protections contre le DDos |
+| 2 | DNS Spoofing | Faible | Fort | Fort | Utilisation de la norme DNSSEC |
+
+### 2.4 Choisir et mettre en oeuvre des contre-mesures pour contrer les risques
+* Mettre en place des protections contre le DDos
+* Mise en place de la norme DNSSEC
+
+### 2.5 Prévoir les risques résiduels et organiser la réaction en cas d'accident (détection, réaction, et récupération).
+* Mettre en place un système de filtrage de trafic
+* Surveiller le trafic DNS du réseau
+
+## 3. Service Web
+
+
+
+## 4. Service Mail
+
+### 4.1 Identifier les biens à protéger
+* Le serveur DNS. Qui est publié :
+  * Port 25 : SMTP
+  * Port 143 : IMAP
+  * Port 993 : IMAPS
+
+### 4.2 Lister les vulnérabilités et menaces pesant sur ces biens
+* Spam
+* Phishing
+
+### 4.3 Evaluer les risques
+
+| # | Menace | Probabilité | Impact | Estimation du risque | Contre-Mesure |
+| - | ------ | ----------- | ------ | -------------------- | ------------- |
+| 1 | Spam | fort | fort | moyen | Filtres anti-spam |
+| 2 | Phishing | moyen | élevé | élevé | filtres et sensibilation |
+
+### 4.4 Choisir et mettre en oeuvre des contre-mesures pour contrer les risques
+* Filtres anti-spam et anti-phishing
+* Sensibiliser les utilisateurs aux phishing
+
+### 4.5 Prévoir les risques résiduels et organiser la réaction en cas d'incident (détection, réaction et récupération)
+* Développer un système permettant de détecter les spam ou du phishing
+* Développer une réaction automatique lors de détection de spam ou du physhing
 
