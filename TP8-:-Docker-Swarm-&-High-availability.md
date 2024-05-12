@@ -1,5 +1,12 @@
 2. Mise en place de votre Swarm
 
-Une fois l'initialisation faite, docker nous renvoi un tocken qu'il faut ensuite mettre dans les autres VPS :
-docker swarm join --token SWMTKN-1-2mvoq6hk3yeqpk1qdi1saqcnwn0fbdvbumys3qr8ac0s5ldcjq-eyqoqt2y0wwtqsuruy8zsfnsv 54.37.14.39:2377
+Une fois l'initialisation faite, docker nous renvoi un token qu'il faut ensuite mettre dans les autres VPS
+
+
+user@vpsthibs:~/.docker$ docker service create --name web -p 8080:80 --replicas 2 thibdel/imgswarm:1.0
+ijoar7s273b4l8zp8jb2ynq22
+overall progress: 2 out of 2 tasks
+1/2: running   [==================================================>]
+2/2: running   [==================================================>]
+verify: Service ijoar7s273b4l8zp8jb2ynq22 converged
 
