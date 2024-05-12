@@ -10,3 +10,4 @@ overall progress: 2 out of 2 tasks
 2/2: running   [==================================================>]
 verify: Service ijoar7s273b4l8zp8jb2ynq22 converged
 
+Si un des VPS crash (ou autre) l'autre VPS prend le relais et devient le Leader des managers.
