@@ -153,3 +153,8 @@ cdn.l1-11 CNAME cl-gl9895d53c.gcdn.co.
 
 ![image](https://github.com/creativezigzz/TP_ADMIN_24/assets/73597301/fc092dbc-5543-4a43-ba36-396e0f4baef9)
 
+
+# 4. Database
+
+
+
