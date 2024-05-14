@@ -1,1 +1,77 @@
-t
+# 1.1 Woodytoys sur Swarm
+
+Nous avons un docker-compose.yml donné. Mais il faut l'adapter car un docker compose est très pratique pour une phase de développement mais rencontre des difficultés quand on veut l'utiliser 
+dans un Swarm.  
+En effet, pour être utiliser dans un Swarm les images doivent être préalablement construite et rendu disponible sur un registre docker (Docker Hub). Il y a plusieurs raisons pour lesquelles la construction d'images directement à partir des fichiers Dockerfile ne fonctionne pas bien avec Docker Swarm :
+
+1. **Distribution des fichiers Dockerfile** : Les fichiers Dockerfile et les contextes de construction peuvent ne pas être accessibles à tous les nœuds du cluster, ce qui rendrait difficile la construction simultanée sur différents nœuds.
+
+2. **Incohérence des images** : Chaque nœud dans le cluster pourrait construire une image légèrement différente en raison de différences dans l'environnement de construction. Cela pourrait conduire à des incohérences dans le déploiement et la gestion des applications.
+
+3. **Performance et Scalabilité** : La construction d'images sur chaque nœud du cluster peut entraîner des problèmes de performance et de scalabilité, en particulier sur des clusters de grande taille.
+
+Pour lancer le stack en local (sans swarm) nous avons lancer ceci :  
+`docker compose up --build`  
+
+Nous pouvons voir que la page prend 19 secondes lors du premier chargement.
+
+![image](https://github.com/creativezigzz/TP_ADMIN_24/assets/73597301/daec6258-0745-4eb6-9ad4-c9b9dddaeacf)
+
+Une fois en cache, la page ne prend plus que 2 secondes de chargement.  
+
+![image](https://github.com/creativezigzz/TP_ADMIN_24/assets/73597301/3f39ee1c-f306-41de-970a-f2a0b7bf8c6d)
+
+Lors de l'utilisation de `time wget -r <url>`, nous pouvons voir que nous avons les mêmes données.  
+  
+![image](https://github.com/creativezigzz/TP_ADMIN_24/assets/73597301/1263ca97-b741-4f0b-ba34-86ca8bb31f3b)
+
+Lors de l'utilisation de `wget`, le fichier `index.html` et l'image d'arrière plan se mettent dans un dossier (IP du VPS). Ce qui fait office de cache.
+
+Nous avons modifier le fichier `build_push.sh` afin que la publication des images se fasse sur notre Docker Hub personnel.
+```sh
+#/bin/bash
+
+set -e
+
+default_version="3"
+version=${1:-"$default_version"}
+
+
+docker build -t thibdel/woody_api:"$version" api
+docker tag thibdel/woody_api:"$version" thibdel/woody_api:latest
+
+docker build -t thibdel/woody_rp:"$version" reverse-proxy
+docker tag thibdel/woody_rp:"$version" thibdel/woody_rp:latest
+
+docker build -t thibdel/woody_database:"$version" database
+docker tag thibdel/woody_database:"$version" thibdel/woody_database:latest
+
+docker build -t thibdel/woody_front:"$version" front
+docker tag thibdel/woody_front:"$version" thibdel/woody_front:latest
+
+
+# avec le "set -e" du début, je suis assuré que rien ne sera pushé si un seul build ne c'est pas bien passé
+
+docker push thibdel/woody_api:"$version"
+docker push thibdel/woody_api:latest
+
+docker push thibdel/woody_rp:"$version"
+docker push thibdel/woody_rp:latest
+
+docker push thibdel/woody_front:"$version"
+docker push thibdel/woody_front:latest
+
+docker push thibdel/woody_database:"$version"
+docker push thibdel/woody_database:latest
+```
+
+Nous allons donc modifier le docker-compose.yml pour remplacer toutes les instructions **build** par les images docker pré-construite stockées sur Docker Hub
+
+![image](https://github.com/creativezigzz/TP_ADMIN_24/assets/73597301/36982504-0c69-496e-b1e1-3f620b2de8f9)
+
+Après première modification du docker-compose, nous avons lancé un docker stack. 
+`docker stack deploy -c docker-compose.yml woody` 
+
+Le temps de chargement avec `time wget` après l'implémentation du stack ne change pas (toujours 16 secondes).
+
+
