@@ -80,3 +80,16 @@ Après recherche avec ChatGPT, pour le `healthchecks` et `placement constraint`
 
 ![image](https://github.com/creativezigzz/TP_ADMIN_24/assets/73597301/ca8552b4-d7a5-44dd-a368-061e13c843f8)
 
+Dans le fichier docker-compose.yml, dans le service API, nous avons ajouté :  
+```yaml
+healthcheck:
+       test: ["CMD", "curl", "-f", "http://54.37.14.39:8080/health"]
+       interval: 30s
+       timeout: 10s
+       retries: 3
+```
+
+Pour que le time
+
+
+# 2. Mise en place d'un cache 
