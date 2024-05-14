@@ -72,6 +72,11 @@ Nous allons donc modifier le docker-compose.yml pour remplacer toutes les instru
 Après première modification du docker-compose, nous avons lancé un docker stack. 
 `docker stack deploy -c docker-compose.yml woody` 
 
-Le temps de chargement avec `time wget` après l'implémentation du stack ne change pas (toujours 16 secondes).
+Dans l'ensemble, bien que l'augmentation du nombre de réplicas puisse avoir des avantages en termes de répartition de la charge de travail et de tolérance aux pannes, elle ne résoudra pas les limitations fondamentales liées à la construction d'images Docker localement sur chaque nœud d'un cluster Docker Swarm.
 
+![image](https://github.com/creativezigzz/TP_ADMIN_24/assets/73597301/e5ab40db-2ef8-4505-a9b3-fa10d147e5f9)
+
+Après recherche avec ChatGPT, pour le `healthchecks` et `placement constraint`
+
+![image](https://github.com/creativezigzz/TP_ADMIN_24/assets/73597301/ca8552b4-d7a5-44dd-a368-061e13c843f8)
 
