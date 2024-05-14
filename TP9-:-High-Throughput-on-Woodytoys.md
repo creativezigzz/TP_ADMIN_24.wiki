@@ -110,5 +110,46 @@ redis:
 Et également le fichier api/main.py
 
 ```py
+redis_db = redis.Redis(host='redis', port=6379, db=0)
 
+@app.route('/api/misc/heavy', methods=['GET'])
+def get_heavy():
+    # TODO TP9: cache ?
+    name = request.args.get('name')
+    r = woody.make_some_heavy_computation(name)
+    # on rajoute la date pour pas que le resultat ne soit mis en cache par le browser
+    return f'{datetime.now()}: {r}'
+
+@app.route('/api/misc/heavy_cache', methods=['GET'])
+def get_heavy_cache():
+    name = request.args.get('name')
+    value = redis_db.get(f'{name}')
+    if value:
+        return value
+    r = woody.make_some_heavy_computation(name)
+    redis_db.setex(f'{name}', 60,f'{r}')
+    # on rajoute la date pour pas que le résultat ne soit mis en cache par le browser
+    return f'{datetime.now()}: {r}'
+```
+Sans cache :  
+
+![image](https://github.com/creativezigzz/TP_ADMIN_24/assets/73597301/e29646ce-d8b8-4176-a14a-ff20787f4096)
+
+Avec cache :  
+
+![image](https://github.com/creativezigzz/TP_ADMIN_24/assets/73597301/c0eb2956-ed33-4c01-961a-1d62db9a10b2)
+
+Le cache permet d'améliorer le temps de chargement de 5s à 34ms
+
+
+# 3. CDN
+
+![image](https://github.com/creativezigzz/TP_ADMIN_24/assets/73597301/19f40679-2d3d-455d-9cc9-23ae589cf665)
+
+![image](https://github.com/creativezigzz/TP_ADMIN_24/assets/73597301/ab74c231-ecf8-44c3-91a2-0be27ee38cc4)
+
+$ORIGIN ephec-ti.be.  
+cdn.l1-11 CNAME cl-gl9895d53c.gcdn.co.
+
+![image](https://github.com/creativezigzz/TP_ADMIN_24/assets/73597301/fc092dbc-5543-4a43-ba36-396e0f4baef9)
 
