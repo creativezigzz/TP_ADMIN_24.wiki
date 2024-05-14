@@ -80,6 +80,8 @@ Après recherche avec ChatGPT, pour le `healthchecks` et `placement constraint`
 
 ![image](https://github.com/creativezigzz/TP_ADMIN_24/assets/73597301/ca8552b4-d7a5-44dd-a368-061e13c843f8)
 
+
+**Ne fonctionne pas**  
 Dans le fichier docker-compose.yml, dans le service API, nous avons ajouté :  
 ```yaml
 healthcheck:
@@ -89,7 +91,24 @@ healthcheck:
        retries: 3
 ```
 
-Pour que le time
-
+Dans le fichier api/main.py, nous avons ajouté la fonction health afin de 
 
 # 2. Mise en place d'un cache 
+
+Afin d'incorporer `redis` nous devons modifier le docker-compose.yml. 
+```yml  
+redis:
+    image: redis:latest
+    networks:
+      - woodytoys_net
+    deploy:
+      replicas: 3
+      restart_policy:
+        condition: any
+```
+
+Et également le fichier api/main.py
+
+```py
+
+
