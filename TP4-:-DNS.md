@@ -1,8 +1,10 @@
-# TP4 : DNS
+# 1. Installation et configuration de Bind en tant que serveur autoritaire sur un VPS
 
 **Nom de domaine : l1-11.ephec-ti.be**
 
-## 1.2.2 Configuration du mode autoritaire
+## 1.2 Mise en place du serveur autoritaire
+
+### 1.2.2 Configuration du mode autoritaire
 
 Voici le fichier `named.conf` qui nous a été donné dans le TP :
 
@@ -44,6 +46,8 @@ ns			IN      A       54.37.14.39
 www			IN	A	54.37.14.39
 ```
 
+### 1.2.3 Construction d'une image pour votre serveur autoritaire
+
 Voici l'image de notre serveur autoritaire sous forme d'un fichier `Dockerfile`.
 
 ```Dockerfile
@@ -83,7 +87,10 @@ networks:
           gateway: 10.0.0.1
 ```
 
-### Ressources Record
+## 1.3 Délégation de la zone
+
+
+**Ressources Record** 
 Comme mentionné dans le fichier de zone, nos RR envoyé à la zone parente sont :
 
 ```
@@ -91,19 +98,24 @@ l1-11.ephec-ti.be.	IN      NS      ns.l1-11.ephec-ti.be.
 ns.l1-11.ephec-ti.be.	IN      A       54.37.14.39 
 ```
 
-### DNSSEC
+# 2. Sécurisation DNSSEC
+
+## 2.1 Génération des clés et signature de la zone
 
 Une fois que les deux lignes (voir ci-dessous) sont ajoutées et le serveur DNS redémarré, les clés devraient être dans le dossier `/var/cache/bind`. 
 ```
  inline-signing yes;
  dnssec-policy default;
 ```
+## 2.2 Validation de la clé publique via la zone parente
 
 Le RR DS de la clé DNSSEC publique s'obtient grâce à la commande :  
 `dnssec-dsfromkey -f Kl1-11.ephec-ti.be.+013+63429.key l1-11.ephec-ti.be`
 
 Ce qui nous renvoi ceci :  
 `l1-11.ephec-ti.be. IN DS 63429 13 2 6043F94B84A05D2791525D79AD76E817F8E38A7BC7B44353F668432F0C3AA1F0`
+
+## 2.3 Tester la sécurisation d'une zone DNS
 
 Nous pouvons tester avec que tout fonctionne avec `dig @1.1.1.1 +dnssec www.l1-11.ephec-ti.be`
 
