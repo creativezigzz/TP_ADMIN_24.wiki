@@ -153,9 +153,15 @@ Le cache permet d'améliorer le temps de chargement de 5s à 34ms.
 ![Image](https://github.com/creativezigzz/TP_ADMIN_24/assets/73597301/ab74c231-ecf8-44c3-91a2-0be27ee38cc4)
 
 $ORIGIN ephec-ti.be.  
-cdn.l1-11 CNAME cl-gl9895d53c.gcdn.co.
+cdn.l1-12 CNAME cl-gl9895d53c.gcdn.co.
 
 ![Image](https://github.com/creativezigzz/TP_ADMIN_24/assets/73597301/fc092dbc-5543-4a43-ba36-396e0f4baef9)
+
+Il faut patienter une petite minute pour que cela soit pris en compte sur le site.
+
+Suite à un petit bug, on a choisi le cdn.l1-12.ephec-ti.be et non le l1-11.
+
+Il ne faut pas oublier de changer,suite à cela, l'image dans le fichier services/front/index.html. En effet le but ici est de voir qu'une image statiquement mise dans un CDN est plus rapide à avoir qu'une image directement téléchargé depuis le front.
 
 # 4. Database
 
