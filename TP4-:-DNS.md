@@ -58,6 +58,10 @@ La récursion est désactivée pour empêcher que notre serveur DNS soit utilis�
 * Devez-vous configurer une zone inverse pour votre sous-domaine ? Pourquoi ?
 Non, car il n'est pas nécessaire de réaliser une résolution inverse pour services que nous avons.
 
+Nous pouvons confirmer que l'implémentation a été réalisée avec succès, car la commande dig renvoie une réponse cohérente.
+![Capture d’écran 2024-05-29 à 18 33 47](https://github.com/creativezigzz/TP_ADMIN_24/assets/73597301/fea95fc1-ae4c-4474-8651-744352060887)
+
+
 ### 1.2.3 Construction d'une image pour votre serveur autoritaire
 
 Voici l'image de notre serveur autoritaire sous forme d'un fichier `Dockerfile`.
@@ -109,6 +113,7 @@ Comme mentionné dans le fichier de zone, nos RR envoyé à la zone parente sont
 l1-11.ephec-ti.be.	IN      NS      ns.l1-11.ephec-ti.be.
 ns.l1-11.ephec-ti.be.	IN      A       54.37.14.39 
 ```
+
 
 # 2. Sécurisation DNSSEC
 
