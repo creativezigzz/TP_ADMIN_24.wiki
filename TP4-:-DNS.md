@@ -30,7 +30,12 @@ zone "l1-11.ephec-ti.be." {
 };
 ```
 
-Et voici le fichier de zone `l1-11.ephec-ti.be.zone`
+Ce fichier `named.conf` permet de :
+* N'utiliser ni la récursion, ni la mise en cache
+* Réaliser des requêtes depuis tout l'Internet
+* Est définis en tant que maître de la zone grâce à la spécification du fichier de zone à utiliser que voici :
+
+Fichier de zone `l1-11.ephec-ti.be.zone` :
 ```
 $TTL    86400
 @               IN      SOA     ns.l1-11.ephec-ti.be. admin.l1-11.ephec-ti.be. (
@@ -45,6 +50,13 @@ $TTL    86400
 ns			IN      A       54.37.14.39
 www			IN	A	54.37.14.39
 ```
+
+Questions : 
+* Pourquoi interdit-on la récursion ?  
+La récursion est désactivée pour empêcher que notre serveur DNS soit utilisé dans des attaques DDoS.  
+
+* Devez-vous configurer une zone inverse pour votre sous-domaine ? Pourquoi ?
+Non, car il n'est pas nécessaire de réaliser une résolution inverse pour services que nous avons.
 
 ### 1.2.3 Construction d'une image pour votre serveur autoritaire
 
