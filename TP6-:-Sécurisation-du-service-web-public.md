@@ -137,3 +137,119 @@ MARIADB_PASSWORD=wt-pwd
 On va exporter notre db via cette commande:
 `$ docker exec <container-name> mariadb-dump --all-databases -uroot -p"$MARIADB_ROOT_PASSWORD"'  > /some/path/on/your/host/all-databases.sql
 `
+# 4. Sécurisation des communications avec HTTPS
+
+Nous allons maintenant nous atteler à la confidentialités entre le client et notre serveur en lui en lui configurant le HTTPS et en utilisants des certificats pour valider les clés publiques utilisées pour le chiffrement. Tout cela sera fait par l'utilisation de l'outil `certbot`
+
+## HTTPS via un certificat auto-signé
+Dans un premier temps, nous allons générer un certificat que nous allons signer nous-mêmes grâce à notre clé privée.
+Pour créer un certificat, trois étapes sont nécessaires :
+
+1. Créer une paire de clés cryptographiques (format.key)
+2. Générer une demande de certificat (format CSR - Certificate Signing Request)
+3. Faire signer (ou auto-signer dans ce cas-ci) le certificat. Le résutlat sera au format CRT (Certificate )
+Les étapes 1 et 2 peuvent se réaliser en une fois avec la commande OpenSSLsuivante :
+```bash
+sudo openssl req -nodes -newkey rsa:4096 -keyout certificate/nginx-selfsigned.key -out certificate/nginx-selfsigned.csr
+```
+Les options utilisées sont :
+
+* req indique que l’on souhaite obtenir une demande de certificat (CSR)
+* l’option nodes demande de ne pas chiffrer la clé privée avec DES (ce qui évite la configuration d’une passphrase, inutilisable par nginx)
+* newkey indique qu’on souhaite créer une nouvelle clé pour cette demande de certificat (on aurait pu créer le certificat au départ d’une paire de clés existante)
+* keyout permet d’indiquer le nom du fichier qui contiendra la clé
+* out indique le fichier contenant la demande de certificat.
+ La commande demande l’encodage des informations nécessaires pour la construction du certificat. L’élément le plus important est bien entendu le FQDN, qui doit correspondre à celui de l’hôte qui sera protégé par le certificat.
+
+Il est possible de visualiser les clés et certificats produits :
+```
+sudo openssl rsa -noout -text -in certificate/nginx-selfsigned.key
+sudo openssl req -noout -text -in certificate/nginx-selfsigned.csr
+
+```
+Pour auto-signer le certificat, on utilisera la commande suivante :
+```
+sudo openssl x509 -signkey certificate/nginx-selfsigned.key -in certificate/nginx-selfsigned.csr -req -days 365 -out certificate/nginx-selfsigned.crt
+```
+et pour visualiser le certificat obtenu:
+```
+openssl x509 -noout -text -in certificate/nginx-selfsigned.crt
+```
+## Configuration de Nginx en HTTPS pour le virtualhost www
+Voila à quoi ressemble notre nginx.conf pour l'utilisation de l'https pour le virtual host www:
+
+```conf
+events {
+}
+
+http {
+    # Définition du nouveau format de log
+    log_format log_per_virtualhost '[$host] $remote_addr [$time_local]  $status '
+        '"$request" $body_bytes_sent';
+
+    ssl_certificate /etc/letsencrypt/live/l1-11.ephec-ti.be/fullchain.pem; # managed by Certbot
+    ssl_certificate_key /etc/letsencrypt/live/l1-11.ephec-ti.be/privkey.pem; # managed by Certbot
+   
+    server {
+        server_name     www.l1-11.ephec-ti.be;
+        index           index.html;
+        root            /var/www/html/www;
+
+        # Utilisation du nouveau format de log pour les logs d'accès
+        access_log /dev/stdout log_per_virtualhost;
+
+        location ~* \.php$ {
+		fastcgi_pass 10.0.1.3:9000;
+		include fastcgi_params;
+		fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+	    }
+	location / {
+    deny 122.194.9.171;
+    allow all;
+}
+
+
+    # return 301 https://$host$request_uri;        
+    listen 443 ssl; # managed by Certbot
+    
+
+    }    
+  
+    server {
+        server_name     blog.l1-11.ephec-ti.be;
+        index           index.html;
+        root            /var/www/html/blog;
+
+        # Utilisation du nouveau format de log pour les logs d'accès
+        access_log /dev/stdout log_per_virtualhost;
+
+
+    # return 301 https://$host$request_uri;        
+    listen 443 ssl; # managed by Certbot
+    }
+
+    server {
+    if ($host = blog.l1-11.ephec-ti.be) {
+        return 301 https://$host$request_uri;
+    } # managed by Certbot
+
+
+        listen  80;
+        server_name     blog.l1-11.ephec-ti.be;
+    return 404; # managed by Certbot
+
+    }
+
+    server {
+    if ($host = www.l1-11.ephec-ti.be) {
+        return 301 https://$host$request_uri;
+    } # managed by Certbot
+
+
+        listen  80;
+        server_name     www.l1-11.ephec-ti.be;
+    return 404; # managed by Certbot
+
+}}
+
+```
