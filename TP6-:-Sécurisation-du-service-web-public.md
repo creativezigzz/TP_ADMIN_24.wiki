@@ -253,3 +253,15 @@ http {
 }}
 
 ```
+## Obtention automatique d’un certificat Let’s Encrypt pour le site www
+Configurer votre site en HTTPS avec un certificat signé par Let’s Encrypt en effectuant les opérations suivante :
+
+* Installez certbot et le module nginx : apt install certbot python3-certbot-nginx
+* Pour obtenir vos certificats : Lancez dans votre container la commande certbot --nginx -d www.l1-11.ephec-ti.be.
+* Examinez les logs dans le fichier /var/log/letsencrypt/letsencrypt.log
+Voila notre challenge/record mis dans notre fichier de zone, ce dernier est un certificat wildcard nous permettant d'étendre l'HTTPS également au blog:
+`_acme-challenge IN      TXT     "cNKpO0CtZc_wmcg8GZ14aS1VS78WVK-dnGaHziuwd7A"`
+
+### Revocation de certificat
+Pour révoquer un certificat voila la commande:
+`certbot revoke --cert-name example.com --reason keycompromise`
