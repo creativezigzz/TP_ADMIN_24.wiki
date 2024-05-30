@@ -79,10 +79,6 @@ Dans l'ensemble, bien que l'augmentation du nombre de réplicas puisse avoir des
 
 ![image](https://github.com/creativezigzz/TP_ADMIN_24/assets/73597301/e5ab40db-2ef8-4505-a9b3-fa10d147e5f9)
 
-Après recherche avec ChatGPT, pour le `healthchecks` et `placement constraint`.
-
-![image](https://github.com/creativezigzz/TP_ADMIN_24/assets/73597301/ca8552b4-d7a5-44dd-a368-061e13c843f8)
-
 **Ne fonctionne pas**  
 Dans le fichier `docker-compose.yml`, dans le service API, nous avons ajouté :
 
