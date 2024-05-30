@@ -49,8 +49,8 @@ networks:
 ```
 
 
-**Fichier ** `/etc/nginx/nginx.conf`
-
+**Fichier** `/etc/nginx/nginx.conf`
+```nginx
 events {}
 
 http {
@@ -61,4 +61,4 @@ http {
 	    root /var/www/html/www/;
 	}
 }
-`
+```
