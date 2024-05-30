@@ -101,7 +101,8 @@ Quant au fichier PHP, il a été adapté de sorte de pouvoir exploiter ces varia
 
 ```php
 $dbname = getenv('MARIADB_DATABASE');
-$dbhost = getenv('MARIDB_HOST');```
+$dbhost = getenv('MARIDB_HOST');
+```
 
 Notez que pour le moment, nous utilisons toujours l’utilisateur root avec le mot de passe en clair dans le fichier PHP. Nous corrigerons cela prochainement.
 
