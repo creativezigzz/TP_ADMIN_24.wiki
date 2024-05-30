@@ -102,4 +102,48 @@ log_format log_per_virtualhost '[$host] $remote_addr [$time_local] $status "$req
 ```
 
 
-Vous pouvez vérifier les logs avec la commande docker logs -f web.
+Vous pouvez vérifier les logs avec la commande `docker logs -f nginx`
+
+# Serveur Web dynamique
+
+## Installation de la base de données
+Nous allons initialiser une bdd(base de données) MariaDB.
+
+**Ajout au fichier docker-compose**
+```yaml
+mariadb:
+    image: mariadb:11.1
+    restart: always
+    env_file:
+      - db/root.env
+      - db.env
+    volumes:
+      - ./db/sql/:/docker-entrypoint-initdb.d/
+      - ./db/my-resolve.cnf:/etc/mysql/conf.d/my-resolve.cnf
+    networks:
+      db_net:
+        ipv4_address: 10.0.1.3
+```
+Ensuite, installez le client MariaDB sur votre VPS et connectez-vous à la base de données :
+```bash
+sudo apt install mariadb-client
+mysql -h 1 -u root -pmypass
+```
+
+Fichier woodytoys.sql
+```sql
+USE woodytoys;
+
+CREATE TABLE products (
+    id mediumint(8) unsigned NOT NULL auto_increment,
+    product_name varchar(255) default NULL,
+    product_price varchar(255) default NULL,
+    PRIMARY KEY (id)
+) AUTO_INCREMENT=1;
+
+INSERT INTO products (product_name, product_price) VALUES 
+("Set de 100 cubes multicolores","50"),
+("Yoyo","10"),
+("Circuit de billes","75"),
+("Arc à flèches","20"),
+("Maison de poupées","150");```
