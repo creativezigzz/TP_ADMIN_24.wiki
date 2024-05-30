@@ -62,3 +62,44 @@ http {
 	}
 }
 ```
+Vous devez également placer un fichier `index.html` dans le dossier correspondant.
+
+## Virtual Hosting
+
+Pour ajouter un deuxième site web, nous allons utiliser le virtual hosting.
+
+**Modification du fichier** `/etc/nginx/nginx.conf`
+```nginx
+events {}
+
+http {
+    server {
+        listen 80;
+        server_name www.l1-11.ephec-ti.be;
+        index index.html;
+        root /var/www/html/www;
+    }
+    server {
+        listen 80;
+        server_name blog.l1-11.ephec-ti.be;
+        index index.html;
+        root /var/www/html/blog;
+    }
+}
+
+```
+## Logging
+Pour distinguer les logs de chaque virtual host, nous allons définir un nouveau format de logs.
+
+Ajout au fichier /etc/nginx/nginx.conf
+```nginx
+http {
+log_format log_per_virtualhost '[$host] $remote_addr [$time_local] $status "$request" $body_bytes_sent';
+...
+}
+
+
+```
+
+
+Vous pouvez vérifier les logs avec la commande docker logs -f web.
