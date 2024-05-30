@@ -86,4 +86,34 @@ networks:
           gateway: 10.0.1.1
 
 ```
-On voit ici que le container PHP se trouve dans les deux subnets car c'est lui qui va faire la liaison entre notre serveur web et notre base de données.
+* Au niveau de la DB, deux éléments supplémentaires ont été rajoutés à des fins d’automatisation :
+* * L’utilisation de fichiers de variables d’environnement, dont le contenu est donné ci-dessous, et qui permettent de configurer les comptes utilisateurs et la connectivité à la DB. Nous utilisons ainsi à présent un utilisateur woodytoys, au lieu du compte root utilisé dans le TP5.
+* * L’ajout du script SQL dans le répertoire /docker-entrypoint-initdb.d/ du container gérant la base de données : [le container est prévu pour automatiquement exécuter ces scripts au démarrage](https://hub.docker.com/_/mariadb), ce qui nous permet de remplir la DB avec un contenu initial.
+Les fichiers .envcontiennent les informations suivantes :
+Fichier root.env :
+```MARIADB_ROOT_PASSWORD= <votre mot de passe root MariaDB>```
+
+Fichier db.env:
+```MARIADB_HOST=mariadb```
+```MARIADB_DATABASE=woodytoys```
+
+Quant au fichier PHP, il a été adapté de sorte de pouvoir exploiter ces variables d’environnement pour la configuration de la connexion à la DB :
+
+```php
+$dbname = getenv('MARIADB_DATABASE');
+$dbhost = getenv('MARIDB_HOST');```
+
+Notez que pour le moment, nous utilisons toujours l’utilisateur root avec le mot de passe en clair dans le fichier PHP. Nous corrigerons cela prochainement.
+
+# Securisation des données
+
+## Isolation de la base de données
+Voir le fichier docker compose plus haut, et remarquer la création d'un deuxieme sous reseau permettant l'isolation de la bdd. le serveur php s'occupe de faire le lien entre le serveur nginx et la BDD.
+
+## Configuration d’un utilisateur non privilégié
+Pour définir dans le SGBDP MariaDB un nouvel utilisateur et limiter ses accès, on utilisera ces deux instructions ;
+```CREATE USER 'wt-user'@'php' IDENTIFIED BY 'wt-pwd';```
+```GRANT SELECT ON `woodytoys`.* TO 'wt-user'@'php';```
+Attention : pour pouvoir utiliser le nom du container php, il faudra autoriser la résolution de noms dans la configuration mariadb:
+```[mariadb]```
+```disable-skip-name-resolve=1```
