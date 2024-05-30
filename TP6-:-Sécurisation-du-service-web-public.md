@@ -86,3 +86,4 @@ networks:
           gateway: 10.0.1.1
 
 ```
+On voit ici que le container PHP se trouve dans les deux subnets car c'est lui qui va faire la liaison entre notre serveur web et notre base de données.
