@@ -121,8 +121,8 @@ mariadb:
       - ./db/sql/:/docker-entrypoint-initdb.d/
       - ./db/my-resolve.cnf:/etc/mysql/conf.d/my-resolve.cnf
     networks:
-      db_net:
-        ipv4_address: 10.0.1.3
+      dmz:
+        ipv4_address: 10.0.1.6
 ```
 Ensuite, installez le client MariaDB sur votre VPS et connectez-vous à la base de données :
 ```bash
@@ -146,4 +146,34 @@ INSERT INTO products (product_name, product_price) VALUES
 ("Yoyo","10"),
 ("Circuit de billes","75"),
 ("Arc à flèches","20"),
-("Maison de poupées","150");```
+("Maison de poupées","150");
+```
+Exécutez le script SQL :
+```bash
+mysql -h <IP du container MariaDB> -u root -pmypass < woodytoys.sql
+
+```
+## Premier script PHP
+
+Nous allons ajouter la capacité d'exécuter des scripts PHP sur notre serveur nginx.
+
+**Fichier Dockerfile pour PHP**
+```Dockerfile
+FROM php:8.3-fpm
+RUN docker-php-ext-install mysqli
+```
+Ajout au fichier `docker-compose.yaml`
+```yaml
+php:
+    build: ./php
+    volumes:
+      - ./nginx/html/:/var/www/html/
+    depends_on:
+      - mariadb
+    env_file:
+      - db.env
+    networks:
+      dmz:
+        ipv4_address: 10.0.1.3
+
+```
