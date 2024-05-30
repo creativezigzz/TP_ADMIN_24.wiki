@@ -115,10 +115,25 @@ Voir le fichier docker compose plus haut, et remarquer la création d'un deuxiem
 Pour définir dans le SGBDP MariaDB un nouvel utilisateur et limiter ses accès, on utilisera ces deux instructions ;
 ```sql
 CREATE USER 'wt-user'@'php' IDENTIFIED BY 'wt-pwd';
-GRANT SELECT ON `woodytoys`.* TO 'wt-user'@'php';```
+GRANT SELECT ON `woodytoys`.* TO 'wt-user'@'php';
+```
 
 Attention : pour pouvoir utiliser le nom du container php, il faudra autoriser la résolution de noms dans la configuration mariadb:
 ```
 [mariadb]
 disable-skip-name-resolve=1
 ```
+
+Voila a quoi ressemble notre db.env avec toutes les variables d'environnement.
+
+```env
+MARIADB_HOST=mariadb
+MARIADB_DATABASE=woodytoys
+MARIADB_USER=wt-user
+MARIADB_PASSWORD=wt-pwd
+```
+
+## Backup de la DB
+On va exporter notre db via cette commande:
+`$ docker exec <container-name> mariadb-dump --all-databases -uroot -p"$MARIADB_ROOT_PASSWORD"'  > /some/path/on/your/host/all-databases.sql
+`
