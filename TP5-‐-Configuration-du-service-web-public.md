@@ -8,7 +8,9 @@ Ce TP vise à mettre en place un service web public en configurant un serveur we
 ## Mise en place d'un site web statique
 Pour cette partie, nous allons lancer un container nginx avec une configuration basique.
 
-Fichier `docker-compose.yaml`
+Fichier `docker-compose.yaml` : 
+
+
 `version: '1.0'
 services:
   dns:
@@ -44,7 +46,10 @@ networks:
         - subnet: 10.0.0.0/24
           gateway: 10.0.0.1
 `
+
+
 **Fichier ** `/etc/nginx/nginx.conf`
+
 `events {}
 
 http {
