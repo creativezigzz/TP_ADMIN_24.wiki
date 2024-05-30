@@ -177,3 +177,99 @@ php:
         ipv4_address: 10.0.1.3
 
 ```
+**Configuration du Virtual Host pour PHP **
+```nginx
+server {
+	listen 80;
+	server_name www.l1-11.ephec-ti.be;
+	index index.html;
+	root /var/www/html/www/;
+	location ~* \.php$ {
+		fastcgi_pass [IP du container PHP]:9000;
+		include fastcgi_params;
+		fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+	}
+}
+```
+et l'ajout du fichier `fastcgi_params`
+```nginx
+fastcgi_param QUERY_STRING $query_string;
+fastcgi_param REQUEST_METHOD $request_method;
+fastcgi_param CONTENT_TYPE $content_type;
+fastcgi_param CONTENT_LENGTH $content_length;
+fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+fastcgi_param SCRIPT_NAME $fastcgi_script_name;
+fastcgi_param REQUEST_URI $request_uri;
+fastcgi_param DOCUMENT_URI $document_uri;
+fastcgi_param DOCUMENT_ROOT $document_root;
+fastcgi_param SERVER_PROTOCOL $server_protocol;
+fastcgi_param REQUEST_SCHEME $scheme;
+fastcgi_param HTTPS $https if_not_empty;
+fastcgi_param GATEWAY_INTERFACE CGI/1.1;
+fastcgi_param SERVER_SOFTWARE nginx/$nginx_version;
+fastcgi_param REMOTE_ADDR $remote_addr;
+fastcgi_param REMOTE_PORT $remote_port;
+fastcgi_param SERVER_ADDR $server_addr;
+fastcgi_param SERVER_PORT $server_port;
+fastcgi_param SERVER_NAME $server_name;
+fastcgi_param REDIRECT_STATUS 200;
+
+```
+Créez un fichier products.php avec le contenu suivant pour tester :
+```php
+<?php phpinfo(); ?>
+
+```
+## 2.3 Connexion entre l’application web et la base de données
+
+Enfin, nous allons créer un script PHP pour afficher les produits de notre base de données.
+
+Fichier `product.php`
+```php
+<html>
+<style>
+      table,
+      th,
+      td {
+        padding: 10px;
+        border: 1px solid black;
+        border-collapse: collapse;
+      }
+</style>
+
+<head>
+<title>Catalogue WoodyToys</title>
+</head>
+
+<body>
+<h1>Catalogue WoodyToys</h1>
+
+<?php
+$dbname = 'woodytoys';
+$dbuser = 'root';
+$dbpass = 'mypass';
+$dbhost = '[IP du container db]';
+$connect = mysqli_connect($dbhost, $dbuser, $dbpass) or die("Unable to connect to '$dbhost'");
+mysqli_select_db($connect, $dbname) or die("Could not open the database '$dbname'");
+$result = mysqli_query($connect, "SELECT id, product_name, product_price FROM products");
+?>
+
+<table>
+<tr>
+    <th>Numéro de produit</th>
+    <th>Descriptif</th> 
+    <th>Prix</th>
+</tr>
+
+<?php
+while ($row = mysqli_fetch_array($result)) {
+    printf("<tr><th>%s</th> <th>%s</th> <th>%s</th></tr>", $row[0], $row[1], $row[2]);
+}
+?>
+
+</table>
+</body>
+</html>
+
+```
+Avec cette configuration, vous devriez pouvoir accéder à votre catalogue de produits via l'URL l1-11.ephec-ti.be/product.php.
