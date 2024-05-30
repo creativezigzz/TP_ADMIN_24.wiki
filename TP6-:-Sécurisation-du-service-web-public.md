@@ -112,8 +112,12 @@ Voir le fichier docker compose plus haut, et remarquer la création d'un deuxiem
 
 ## Configuration d’un utilisateur non privilégié
 Pour définir dans le SGBDP MariaDB un nouvel utilisateur et limiter ses accès, on utilisera ces deux instructions ;
-```CREATE USER 'wt-user'@'php' IDENTIFIED BY 'wt-pwd';```
-```GRANT SELECT ON `woodytoys`.* TO 'wt-user'@'php';```
+```sql
+CREATE USER 'wt-user'@'php' IDENTIFIED BY 'wt-pwd';
+GRANT SELECT ON `woodytoys`.* TO 'wt-user'@'php';```
+
 Attention : pour pouvoir utiliser le nom du container php, il faudra autoriser la résolution de noms dans la configuration mariadb:
-```[mariadb]```
-```disable-skip-name-resolve=1```
+```
+[mariadb]
+disable-skip-name-resolve=1
+```
