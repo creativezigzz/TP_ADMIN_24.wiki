@@ -11,7 +11,8 @@ Pour cette partie, nous allons lancer un container nginx avec une configuration 
 Fichier `docker-compose.yaml` : 
 
 
-``version: '1.0'
+```yaml
+version: '1.0'
 services:
   dns:
     build: ./bind
@@ -45,7 +46,7 @@ networks:
       config:
         - subnet: 10.0.0.0/24
           gateway: 10.0.0.1
-``
+```
 
 
 **Fichier ** `/etc/nginx/nginx.conf`
