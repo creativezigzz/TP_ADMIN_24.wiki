@@ -12,40 +12,40 @@ Fichier `docker-compose.yaml` :
 
 
 ```yaml
-version: '1.0'
 services:
+  nginx:
+    build: ./nginx
+    volumes:
+      - ./nginx/html/:/var/www/html/
+      - ./nginx/config:/etc/nginx
+      - ./nginx/letsencrypt:/etc/letsencrypt
+    ports:
+      - "80:80"
+      - "443:443"
+    depends_on:
+      - php
+    networks:
+      dmz:
+        ipv4_address: 10.0.1.2
   dns:
     build: ./bind
     container_name: dns
-    restart: always
+    restart: unless-stopped
     ports:
       - "53:53/tcp"
       - "53:53/udp"
-    volumes:
-      - "./bind/data/:/etc/bind/:rw"
     networks:
       dmz:
-        ipv4_address: 10.0.0.2
-  nginx:
-    image: nginx:latest
-    container_name: web
-    restart: always
-    ports:
-      - "80:80"
-    volumes:
-      - ./nginx/html:/var/www/html
-      - ./nginx/conf:/etc/nginx
-    networks:
-      dmz:
-        ipv4_address: 10.0.0.3
+        ipv4_address: 10.0.1.4
 networks:
   dmz:
-    name: dmz
     ipam:
       driver: default
       config:
-        - subnet: 10.0.0.0/24
-          gateway: 10.0.0.1
+        - subnet: 10.0.1.0/24
+          gateway: 10.0.1.1
+
+  
 ```
 
 
