@@ -159,7 +159,7 @@ cdn.l1-12 CNAME cl-gl9895d53c.gcdn.co.
 
 Il faut patienter une petite minute pour que cela soit pris en compte sur le site.
 
-Suite à un petit bug, on a choisi le cdn.l1-12.ephec-ti.be et non le l1-11.
+C'est bon ! Notre CDN marche :)
 
 Il ne faut pas oublier de changer,suite à cela, l'image dans le fichier services/front/index.html. En effet le but ici est de voir qu'une image statiquement mise dans un CDN est plus rapide à avoir qu'une image directement téléchargé depuis le front.
 
