@@ -1,0 +1,88 @@
+# Introduction
+La semaine passée, nous avons mis en place un service web public composé de deux virtual hosts, dont l’un utilise des pages générées dynamiquement en exploitant des données dans une base de données.
+
+Nous n’avons cependant jusque là pas considéré les aspects sécurité, nous allons donc nous en préoccuper dans le cadre de ce labo.
+
+Trois aspects sont à considérer dans la sécurisation du web :
+
+* La sécurisation du serveur (hardening)
+* La sécurisation des données
+* La sécurisation des communications (HTTPS)
+A la fin de ce TP, vous devez être capable de :
+
+* configurer de manière sécurisée un serveur web
+* mettre en place du HTTPS
+* sécuriser une base de données
+
+# Infrastructure du TP5
+Pour rappel, suite au TP5, voici l’infrastructure que vous devriez avoir configurée :
+![image](https://github.com/creativezigzz/TP_ADMIN_24/assets/64020049/93393e44-62cf-43b8-8b94-736fba8e5a7e)
+
+Votre fichier compose.yml final correspondant à la fin de ce tp devrait ressembler à ceci :
+```yaml
+services:
+  nginx:
+    build: ./nginx
+    volumes:
+      - ./nginx/html/:/var/www/html/
+      - ./nginx/config:/etc/nginx
+      - ./nginx/letsencrypt:/etc/letsencrypt
+    ports:
+      - "80:80"
+      - "443:443"
+    depends_on:
+      - php
+    networks:
+      dmz:
+        ipv4_address: 10.0.1.2
+  php:
+    build: ./php
+    volumes:
+      - ./nginx/html/:/var/www/html/
+    depends_on:
+      - mariadb
+    env_file:
+      - db.env
+    networks:
+      db_net:
+        ipv4_address: 172.16.0.2
+      dmz:
+        ipv4_address: 10.0.1.3
+  mariadb:
+    image: mariadb:11.1
+    restart: always
+    env_file:
+      - db/root.env
+      - db.env
+    volumes:
+      - ./db/sql/:/docker-entrypoint-initdb.d/
+      - ./db/my-resolve.cnf:/etc/mysql/conf.d/my-resolve.cnf
+    networks:
+      db_net:
+        ipv4_address: 172.16.0.3
+  dns:
+    build: ./bind
+    container_name: dns
+    restart: unless-stopped
+    ports:
+      - "53:53/tcp"
+      - "53:53/udp"
+    networks:
+      dmz:
+        ipv4_address: 10.0.1.4
+
+networks:
+  db_net:
+    ipam:
+      driver: default
+      config:
+        - subnet: 172.16.0.0/24
+          gateway: 172.16.0.1
+  dmz:
+    ipam:
+      driver: default
+      config:
+        - subnet: 10.0.1.0/24
+          gateway: 10.0.1.1
+
+```
