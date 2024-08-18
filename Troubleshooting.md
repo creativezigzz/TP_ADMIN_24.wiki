@@ -26,7 +26,7 @@ Grâce à la commande `sudo certbot certificates` (dans le container), nous pouv
 
 ![image](https://github.com/user-attachments/assets/d42b3079-0132-4071-8ac7-4b2b84fcf378)
 
-Enfin, nous pouvons voir dans Wireshark, grâce au `filtre tls.handshake.type == 11`, que dans la trame au point “validity”, l’expiration du certificat est fixée au 30/07/2024. Le certificat est donc bien expiré.
+Enfin, nous pouvons voir dans Wireshark, grâce au `filtre tls.handshake.type == 11`, que dans la trame au point “validity” le certificat est bien expiré.
 
 <img width="1009" alt="expire wireshark" src="https://github.com/user-attachments/assets/8d792196-5ae8-414c-8f2a-6fb22db9f6c9">
 
@@ -50,9 +50,9 @@ Lorsque nous visitons le site web, le message d’erreur n’apparaît plus.
 
 Pour ce qui est du service mail, aucun message d’erreur n’apparaît et l’envoi des e-mails se réalise sans aucun souci.
 
-Enfin, lorsque nous envoyons un e-mail ou nous nous connectons au site, dans Wireshark, nous constatons que lorsque le filtre `tls.handshake.type == 11` est appliqué.
+Enfin, lorsque nous envoyons un e-mail ou nous nous connectons au site, dans Wireshark, nous constatons que lorsque le filtre `tls.handshake.type == 11` est appliqué, la date d'expiration est reporté au 16/11/2024.
 
-image
+image wireshark
 
 ### Conclusion
 
