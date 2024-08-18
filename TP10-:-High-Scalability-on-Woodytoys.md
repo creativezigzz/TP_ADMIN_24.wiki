@@ -9,7 +9,7 @@ Nous allons tout d'abord diviser nos différents service en 3 parties:
 **Products**-**Order**-**Misc**
 
 Nous avons donc modifier otre docker-compose.yml, notre script et notre configuration nginx pour rediriger vers les bons services.
-`version: "3.9"
+```version: "3.9"
 
 services:
   db:
@@ -119,4 +119,4 @@ services:
 
 networks:
   woodytoys_net:
-    driver: overlay`
+    driver: overlay```
