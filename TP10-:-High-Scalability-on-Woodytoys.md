@@ -85,9 +85,6 @@ services:
     image: thibdel/woody_rp:latest
     ports:
       - "80:8080"
-    depends_on:
-      - front
-      - api
     networks:
       - woodytoys_net
     deploy:
@@ -119,4 +116,5 @@ services:
 
 networks:
   woodytoys_net:
-    driver: overlay```
+    driver: overlay ```
+
