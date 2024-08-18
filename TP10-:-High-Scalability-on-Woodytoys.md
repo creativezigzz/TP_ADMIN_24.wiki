@@ -119,9 +119,7 @@ networks:
     driver: overlay ```
 
 Et en second lieu voila le fichier de configuration : 
-```
-
-server {
+```server {
   listen 8080;
 
   location ~ ^/api/misc/(.*)$ {
@@ -142,6 +140,4 @@ server {
     # This limit has to stay because it's used to simulate a high traffic situation
     limit_rate 300k;
   }
-}
- 
-```
+}```
