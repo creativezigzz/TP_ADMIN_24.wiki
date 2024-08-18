@@ -116,7 +116,8 @@ services:
 
 networks:
   woodytoys_net:
-    driver: overlay```
+    driver: overlay
+```
 
 
 Et en second lieu voila le fichier de configuration : 
@@ -142,4 +143,5 @@ Et en second lieu voila le fichier de configuration :
     # This limit has to stay because it's used to simulate a high traffic situation
     limit_rate 300k;
   }
-}```
+}
+```
