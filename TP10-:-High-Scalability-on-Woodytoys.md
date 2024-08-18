@@ -116,9 +116,11 @@ services:
 
 networks:
   woodytoys_net:
-    driver: overlay ```
+    driver: overlay```
+
 
 Et en second lieu voila le fichier de configuration : 
+
 ```server {
   listen 8080;
 
