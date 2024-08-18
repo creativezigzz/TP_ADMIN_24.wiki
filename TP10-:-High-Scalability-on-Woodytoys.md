@@ -118,3 +118,30 @@ networks:
   woodytoys_net:
     driver: overlay ```
 
+Et en second lieu voila le fichier de configuration : 
+```
+
+server {
+  listen 8080;
+
+  location ~ ^/api/misc/(.*)$ {
+    proxy_pass http://misc_service:5002;
+  }
+
+  location ~ ^/api/products/(.*)$ {
+    proxy_pass http://product_service:5003;
+  }
+
+  location ~ ^/api/orders/(.*)$ {
+    proxy_pass http://order_service:5004;
+  }
+
+  location / {
+    proxy_pass http://front:80;
+
+    # This limit has to stay because it's used to simulate a high traffic situation
+    limit_rate 300k;
+  }
+}
+ 
+```
