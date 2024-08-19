@@ -50,9 +50,10 @@ Lorsque nous visitons le site web, le message d’erreur n’apparaît plus.
 
 Pour ce qui est du service mail, aucun message d’erreur n’apparaît et l’envoi des e-mails se réalise sans aucun souci.
 
-Enfin, lorsque nous envoyons un e-mail ou nous nous connectons au site, dans Wireshark, nous constatons que lorsque le filtre `tls.handshake.type == 11` est appliqué, la date d'expiration est reporté au 16/11/2024.
+Enfin, lorsque nous envoyons un e-mail ou nous nous connectons au site, dans Wireshark, nous constatons que lorsque le filtre `tls.handshake.type == 11` est appliqué, la date d'expiration est reporté.
 
-image wireshark
+<img width="993" alt="new wireshark" src="https://github.com/user-attachments/assets/898038d8-f630-4c17-8489-2626113b38a4">
+
 
 ### Conclusion
 
