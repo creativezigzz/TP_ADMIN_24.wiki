@@ -264,3 +264,8 @@ if __name__ == "__main__":
 
 
 ```
+
+# API GATEWAY
+Pour protéger notre api il suffit de rajouter deux lignes dans notre reverse proxy `limit_req_zone $binary_remote_addr zone=client_ip_10rs:1m rate=1r/s;
+limit_req_zone $http_apikey        zone=apikey_200rs:1m   rate=200r/s;
+`
