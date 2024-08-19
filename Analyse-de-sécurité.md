@@ -6,7 +6,16 @@ DelimeThibault - Thibault Delime
 ![Schéma réseau admin 2](https://github.com/creativezigzz/TP_ADMIN_24/assets/64020049/63a23a77-be9f-4f29-8419-ed23ba7f2306)
 Voici un texte explicatif décrivant les connexions permises et bloquées par le pare-feu dans votre infrastructure :
 ### Texte explicatif
-Nous n'utilisons qu'un seul VPS au lieu de 3 car la situation de changement de groupe lors du début d'année à été assez tumultueuse. A cela s'ajoutait un problème d'accès par clé qui ne s'est résolu que bien plus tard.
+Nous n'utilisons qu'un seul VPS au lieu de 3 car la situation de changement de groupe lors du début d'année à été assez tumultueuse. A cela s'ajoutait un problème d'accès par clé qui ne s'est résolu que bien plus tard. C'est donc sur le VPS de Lucas qu'on a établi à l'adresse 54.37.14.39.
+
+Après avoir installer Docker Engine nous avons décidé de séparé notre réseau en deux sous-réseaux: 
+* Le réseau DMZ en **10.0.0.0/24**
+* Le réseau DB_Net en **172.16.0.0/24**
+
+Nous avons décidé de ne pas publié le port pour le php ni le port pour la db pour ne pas laisser place à une vulnérabilité accidentelle. Au moins il y a de ports accessibles au mieux c'est. Seul le serveir web peut communiquer avec le serveur PHP via le port 9000 et seul le serveur PHP peut communiquer avec la DB via le port 3306. Le serveur php se retrouve donc entre les deux réseaux servant de passerelle pour que le serveur web puisse intéragir avec la DB.
+
+
+
 
 ### **Explication des règles du pare-feu**
 Dans notre infrastructure, un pare-feu est déployé pour sécuriser les connexions réseau entre les différents composants. Le pare-feu agit comme une barrière de sécurité en contrôlant le flux de données entrant et sortant de notre réseau, garantissant ainsi la protection des données sensibles et la prévention des attaques potentielles.
