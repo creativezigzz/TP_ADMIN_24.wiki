@@ -160,25 +160,32 @@ C'est bon ! Notre CDN marche :)
 Il ne faut pas oublier de changer,suite à cela, l'image dans le fichier services/front/index.html. En effet le but ici est de voir qu'une image statiquement mise dans un CDN est plus rapide à avoir qu'une image directement téléchargé depuis le front.
 
 # 4. Database
+![image](https://github.com/user-attachments/assets/8102b766-358d-4808-a55f-fe37aff70e33)
 
-Le **sharding** est une méthode pour diviser une base de données en plusieurs parties, appelées "shards", afin de répartir la charge de travail. Il existe deux types de sharding : horizontal et vertical. Le sharding horizontal divise les lignes de données sur différents serveurs, tandis que le sharding vertical divise les colonnes.
+### Limitations de l'exemple présenté
 
-**Avantages :**
+1. **Problème de performance avec la base de données :**
+   - Le code indique que la requête pour obtenir le dernier produit est **très lente**. Cela signifie que chaque fois que cette route (`/api/products/last`) est appelée, l'application pourrait être ralentie, ce qui pourrait entraîner des délais pour les utilisateurs.
 
-- **Évolutivité** : permet de gérer de grandes quantités de données et de trafic.
-- **Rapidité** : permet de traiter plus d'informations par seconde.
-- **Sécurité** : réduit les risques en répartissant les données sur plusieurs serveurs.
-- **Coût** : peut être moins cher qu'un gros serveur unique.
+2. **Absence de mise en cache :**
+   - Il est mentionné dans le commentaire que la mise en cache n'est pas encore implémentée. Cela signifie que chaque fois que quelqu'un demande le dernier produit, la base de données est interrogée à nouveau, même si le résultat pourrait être le même que celui de la requête précédente. Cela peut causer une surcharge inutile sur la base de données.
 
-**Inconvénients :**
+3. **Gestion du cache non définie :**
+   - Il n'y a pas de précision sur la durée de vie du cache. Sans cette information, même si la mise en cache est implémentée, il sera difficile de savoir combien de temps les données en cache doivent être considérées comme valides avant d'être rafraîchies.
 
-- **Complexité** : la mise en place et la gestion du sharding peuvent être complexes.
-- **Perte de données** : une mauvaise implémentation peut entraîner la perte de données.
-- **Déséquilibre** : les fragments peuvent être déséquilibrés, entraînant des problèmes de performance.
-- **Sécurité** : la multiplication des serveurs peut augmenter les risques de cyberattaques.
+### Solutions possibles
 
-**Particularités :**
+1. **Mise en cache des résultats :**
+   - Pour améliorer la performance, il serait utile d'implémenter un mécanisme de cache. Par exemple, on pourrait stocker le résultat de la requête lente dans un cache pour une durée déterminée. Cela éviterait de refaire la requête lente à chaque appel de l'API.
 
-- **Shard Key** : une clé de partition est utilisée pour accéder aux données.
-- **Transformation des données** : des transformations du modèle de données peuvent être nécessaires.
-- **Jointures** : les jointures entre les tables doivent être effectuées à partir de la même clé de partition.
+2. **Optimisation de la requête de base de données :**
+   - Il serait également utile d'examiner pourquoi la requête est lente. Peut-être qu'elle peut être optimisée en utilisant des index, en améliorant le schéma de la base de données, ou en utilisant une autre méthode pour récupérer le dernier produit plus efficacement.
+
+3. **Définition d'une durée de cache appropriée :**
+   - Il faut déterminer combien de temps le cache doit durer. Par exemple, si le produit change rarement, on peut mettre en cache le résultat pendant plusieurs minutes. Si les produits changent fréquemment, la durée du cache doit être plus courte.
+
+4. **Gestion des erreurs :**
+   - Il pourrait être intéressant d'ajouter une gestion des erreurs au cas où la requête vers la base de données échoue. Cela éviterait que l'API renvoie une erreur brutale à l'utilisateur.
+
+Ces améliorations devraient permettre de rendre l'API plus rapide et plus fiable pour les utilisateurs.
+
