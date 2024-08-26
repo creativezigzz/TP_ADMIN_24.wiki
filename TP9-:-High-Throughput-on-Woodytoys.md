@@ -165,27 +165,28 @@ Il ne faut pas oublier de changer,suite à cela, l'image dans le fichier service
 ### Limitations de l'exemple présenté
 
 1. **Problème de performance avec la base de données :**
-   - Le code indique que la requête pour obtenir le dernier produit est **très lente**. Cela signifie que chaque fois que cette route (`/api/products/last`) est appelée, l'application pourrait être ralentie, ce qui pourrait entraîner des délais pour les utilisateurs.
+   - Nous remarquons que la requête pour obtenir le dernier produit est **très lente**. Cela signifie que chaque fois que cette route (`/api/products/last`) est appelée, notre application pourrait être ralentie, ce qui pourrait entraîner des délais pour nos utilisateurs.
 
 2. **Absence de mise en cache :**
-   - Il est mentionné dans le commentaire que la mise en cache n'est pas encore implémentée. Cela signifie que chaque fois que quelqu'un demande le dernier produit, la base de données est interrogée à nouveau, même si le résultat pourrait être le même que celui de la requête précédente. Cela peut causer une surcharge inutile sur la base de données.
+   - Nous avons noté dans le commentaire que la mise en cache n'est pas encore implémentée. Cela signifie que chaque fois que quelqu'un demande le dernier produit, la base de données est interrogée à nouveau, même si le résultat pourrait être le même que celui de la requête précédente. Cela peut causer une surcharge inutile sur notre base de données.
 
 3. **Gestion du cache non définie :**
-   - Il n'y a pas de précision sur la durée de vie du cache. Sans cette information, même si la mise en cache est implémentée, il sera difficile de savoir combien de temps les données en cache doivent être considérées comme valides avant d'être rafraîchies.
+   - Nous n'avons pas précisé la durée de vie du cache. Sans cette information, même si la mise en cache est implémentée, il sera difficile de savoir combien de temps les données en cache doivent être considérées comme valides avant d'être rafraîchies.
 
 ### Solutions possibles
 
 1. **Mise en cache des résultats :**
-   - Pour améliorer la performance, il serait utile d'implémenter un mécanisme de cache. Par exemple, on pourrait stocker le résultat de la requête lente dans un cache pour une durée déterminée. Cela éviterait de refaire la requête lente à chaque appel de l'API.
+   - Pour améliorer la performance, il serait utile que nous implémentions un mécanisme de cache. Par exemple, nous pourrions stocker le résultat de la requête lente dans un cache pour une durée déterminée comme plus haut. Cela éviterait de refaire la requête lente à chaque appel de l'API.
 
 2. **Optimisation de la requête de base de données :**
-   - Il serait également utile d'examiner pourquoi la requête est lente. Peut-être qu'elle peut être optimisée en utilisant des index, en améliorant le schéma de la base de données, ou en utilisant une autre méthode pour récupérer le dernier produit plus efficacement.
+   - Il serait également utile que nous examinions pourquoi la requête est lente. Peut-être qu'elle peut être optimisée en utilisant des index, en améliorant le schéma de la base de données, ou en utilisant une autre méthode pour récupérer le dernier produit plus efficacement.
 
 3. **Définition d'une durée de cache appropriée :**
-   - Il faut déterminer combien de temps le cache doit durer. Par exemple, si le produit change rarement, on peut mettre en cache le résultat pendant plusieurs minutes. Si les produits changent fréquemment, la durée du cache doit être plus courte.
+   - Nous devons déterminer combien de temps le cache doit durer. Par exemple, si le produit change rarement, nous pourrions mettre en cache le résultat pendant plusieurs minutes. Si les produits changent fréquemment, la durée du cache doit être plus courte.
 
 4. **Gestion des erreurs :**
-   - Il pourrait être intéressant d'ajouter une gestion des erreurs au cas où la requête vers la base de données échoue. Cela éviterait que l'API renvoie une erreur brutale à l'utilisateur.
+   - Il pourrait être intéressant que nous ajoutions une gestion des erreurs au cas où la requête vers la base de données échoue. Cela éviterait que l'API renvoie une erreur brutale à nos utilisateurs.
 
-Ces améliorations devraient permettre de rendre l'API plus rapide et plus fiable pour les utilisateurs.
+Ces améliorations devraient permettre de rendre notre API plus rapide et plus fiable pour nos utilisateurs.
+
 
